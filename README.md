@@ -1,29 +1,55 @@
-# xevrion's Homebrew tap
+# Kennel for Homebrew
 
-The official Homebrew tap for [HatchZip](https://hatchzip.dev) and [kennel](https://getkennel.dev).
+[Kennel](https://github.com/xevrion/kennel) keeps every coding agent you run
+in one window: named tabs for Claude Code, Codex and your shells, resumed
+after every restart.
 
-## HatchZip
+## Install
 
-Extracts huge archives in place, without needing room for both the archive and its contents.
-
-```sh
-brew install xevrion/tap/hatchzip          # the command line tool, macOS and Linux
-brew install --cask xevrion/tap/hatchzip   # the desktop app, macOS
-```
-
-Install one or the other: both put `hatchzip` on your PATH.
-
-The formulas are generated from [`packaging/homebrew`](https://github.com/xevrion/hatchzip/tree/main/packaging/homebrew) in the main repository for each release. Report problems at [xevrion/hatchzip](https://github.com/xevrion/hatchzip/issues).
-
-## kennel
-
-Every coding agent you run in one window: named tabs for Claude Code, Codex and your shells, resumed after every restart.
+On macOS (Apple silicon and Intel, macOS 12 or later):
 
 ```sh
-brew install --cask xevrion/tap/kennel   # the desktop app, macOS (Apple silicon and Intel)
-brew install xevrion/tap/kennel          # Linux x86_64
+brew install --cask xevrion/tap/kennel
 ```
 
-kennel isn't notarized by Apple yet, so the cask clears macOS's quarantine mark on the app it installed, after Homebrew has checked the download's SHA-256.
+This puts `Kennel.app` in your Applications folder and `kennel-desktop` on
+your PATH.
 
-The cask and formula come from [`desktop/packaging/homebrew`](https://github.com/xevrion/kennel/tree/main/desktop/packaging/homebrew) in the main repository for each release. Report problems at [xevrion/kennel](https://github.com/xevrion/kennel/issues).
+On Linux (x86_64):
+
+```sh
+brew install --formula xevrion/tap/kennel
+```
+
+This installs `kennel-desktop`, its launcher and its icons into Homebrew's
+folders. It uses your system's own graphics libraries (libxcb, libxkbcommon,
+Wayland, Vulkan), which every Linux desktop has. Your desktop's app menu
+doesn't look in Homebrew's folders; `brew info xevrion/tap/kennel` prints
+the two links that put Kennel there.
+
+## Update
+
+```sh
+brew upgrade --cask kennel   # macOS
+brew upgrade kennel          # Linux
+```
+
+If Kennel was open, quit it and open it again to use the new version.
+
+## Uninstall
+
+```sh
+brew uninstall --cask kennel      # macOS
+brew uninstall --formula kennel   # Linux
+```
+
+Your tabs and settings stay in Kennel's state folder
+(`~/Library/Application Support/kennel` on macOS, `~/.local/state/kennel` on
+Linux), and no Claude or Codex session is ever touched. On macOS,
+`brew uninstall --cask --zap kennel` also deletes that folder.
+
+## For the maintainer
+
+The cask and formula here are copied from `desktop/packaging/homebrew/` in
+the Kennel repository, where `update.sh` sets their version and SHA-256s
+from each release's `SHA256SUMS`. Change them there, not here.
